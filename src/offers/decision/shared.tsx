@@ -1,6 +1,7 @@
 // KISALAB — shared layout primitives, types, pack row & social icons.
 import { ArrowUpRight } from "lucide-react";
 import { SOCIAL_LINKS, PACKS } from "@/offers/decision/kisalab-data";
+import { CONSULTANT, consultantFullName, consultantInitials } from "@/config/consultant";
 
 export type ModalKind = null | "method" | "kevin" | "parcours" | "concret" | "conditions";
 
@@ -136,5 +137,58 @@ export function FranceBrazilMark({ className }: { className?: string }) {
       <circle cx="6" cy="18" r="2.6" fill="var(--color-acid)" />
       <circle cx="94" cy="18" r="2.6" fill="var(--color-faint)" />
     </svg>
+  );
+}
+
+// Photo du consultant, ou ses initiales si aucune photo n'est configurée.
+export function ConsultantAvatar({ className }: { className?: string }) {
+  const photo = CONSULTANT.rendezVous.photoUrl;
+  if (photo) {
+    return (
+      <img
+        src={photo}
+        alt={consultantFullName}
+        className={cn("rounded-full object-cover border-2 border-border/80", className)}
+      />
+    );
+  }
+  return (
+    <div
+      aria-label={consultantFullName}
+      className={cn(
+        "rounded-full border-2 border-border/80 bg-acid/15 grid place-items-center font-[var(--font-display)] font-bold text-ink",
+        className,
+      )}
+    >
+      {consultantInitials}
+    </div>
+  );
+}
+
+// Ligne « Expert marché France & Brésil » construite depuis la config.
+export function MarketsLine({
+  className,
+  markClassName,
+}: {
+  className?: string;
+  markClassName?: string | undefined;
+}) {
+  const markets = CONSULTANT.rendezVous.markets;
+  if (!markets.length) return null;
+  return (
+    <div
+      className={cn("col-span-2 bg-background flex items-center justify-between gap-3", className)}
+    >
+      <div className="font-[var(--font-mono)] uppercase tracking-[0.14em] text-muted-foreground">
+        Expert marché{" "}
+        {markets.map((m, i) => (
+          <span key={m}>
+            {i > 0 && (i === markets.length - 1 ? " & " : ", ")}
+            <span className="text-ink">{m}</span>
+          </span>
+        ))}
+      </div>
+      {markets.length === 2 && <FranceBrazilMark className={markClassName ?? ""} />}
+    </div>
   );
 }

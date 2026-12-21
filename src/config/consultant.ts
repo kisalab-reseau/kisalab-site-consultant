@@ -61,7 +61,70 @@ export const CONSULTANT = {
     trackingId: "",
     projectId: "",
   },
+
+  /**
+   * Page /rendez-vous : présentation du consultant, réservation et paiement.
+   * Le calendrier utilisé est `bookingUrl` (plus haut) ; les réseaux sociaux
+   * viennent de `social` et l'email de `email`.
+   */
+  rendezVous: {
+    /** URL de la photo (carrée, 400 px min.). Laissez "" pour afficher les initiales. */
+    photoUrl: "",
+    /** Sous-titre à côté du nom dans la barre du haut. */
+    title: "KISALAB · Cabinet Stratégique & Innovation",
+    /** Pastille de disponibilité. Laissez "" pour la masquer. */
+    availability: "Disponible pour 2 nouveaux projets ce trimestre",
+    /** Nombre d'années d'expérience, repris dans les textes (« plus de 10 ans »). */
+    experienceYears: 10,
+    /** Présentation dans la fenêtre « Qui est ce type ? ». */
+    bio: "Entrepreneur depuis plusieurs années. J'ai créé, développé et transformé des entreprises. Je ne vends ni recettes miracles ni slides théoriques : je vends ma capacité à penser autrement, démonter les évidences et faire avancer votre boîte.",
+    /** 4 chiffres clés affichés en grille (valeur + libellé). */
+    proofs: [
+      { value: "20XX", label: "Entrepreneur depuis" },
+      { value: "X+", label: "Entreprises créées ou accompagnées" },
+      { value: "X+", label: "Projets de croissance menés" },
+      { value: "X", label: "Réalisation marquante à mettre en avant" },
+    ],
+    /**
+     * Marchés d'expertise (« Expert marché France & Brésil »).
+     * Le petit tracé entre deux pays n'apparaît qu'avec 2 marchés.
+     * Laissez [] pour masquer la ligne.
+     */
+    markets: ["France"] as string[],
+    /** Phrase sous les chiffres : labels, incubation, références. "" pour masquer. */
+    references: "Labels, incubation et références professionnelles du consultant.",
+    /** Bloc « Plus de X ans d'expérience » de la fenêtre « Le concret ». */
+    experienceDetail:
+      "Un accès direct à l'expérience, aux réflexions et aux méthodes développées sur le terrain : entreprises créées, projets de croissance menés et références professionnelles.",
+    /** Marques et références affichées dans le carrousel de logos. [] pour aucune. */
+    brands: [] as { name: string; tag: string }[],
+    /** Diplômes & certifications (fenêtre « Le parcours »). */
+    parcours: ["Diplôme ou certification n°1", "Diplôme ou certification n°2"],
+    /**
+     * Paiement des packs par Stripe Checkout.
+     * Renseignez la clé publique (pk_live_…) et un ID de prix (price_…) par pack.
+     * Tant que la clé ou l'ID d'un pack est vide, « Réserver ce pack » ouvre le calendrier.
+     */
+    stripe: {
+      publishableKey: "",
+      priceIds: {
+        session: "",
+        pack10: "",
+        pack20: "",
+        pack35: "",
+      } as Record<string, string>,
+    },
+  },
 };
+
+/** Initiales du consultant (« PN »), utilisées sans photo. */
+export const consultantInitials =
+  `${CONSULTANT.firstName.charAt(0)}${CONSULTANT.lastName.charAt(0)}`.toUpperCase();
+
+/** Lien WhatsApp à partir du numéro, ou "" si non renseigné. */
+export const whatsappHref = CONSULTANT.social.whatsapp
+  ? `https://api.whatsapp.com/send/?phone=${CONSULTANT.social.whatsapp}&text=${encodeURIComponent("Bonjour, j'aimerais avoir plus d'informations.")}`
+  : "";
 
 /** « Prénom Nom » */
 export const consultantFullName = `${CONSULTANT.firstName} ${CONSULTANT.lastName}`.trim();

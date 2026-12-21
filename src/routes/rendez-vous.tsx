@@ -3,8 +3,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { CONSULTANT } from "@/config/consultant";
-import { PACKS, PROBLEMS, STRIPE_PRICE_IDS } from "@/offers/decision/kisalab-data";
+import { CONSULTANT, consultantFullName } from "@/config/consultant";
+import {
+  BOOKING_CALENDAR_URL,
+  PACKS,
+  PROBLEMS,
+  STRIPE_ENABLED,
+  STRIPE_PRICE_IDS,
+} from "@/offers/decision/kisalab-data";
+
+const PAGE_TITLE = `${consultantFullName} de KISALAB · Conseil Stratégique Entrepreneurial`;
+const PAGE_DESCRIPTION = `Des idées improbables. Des business qui fonctionnent. ${consultantFullName} : stratégie, croissance, acquisition et regard extérieur sans complaisance. 1 crédit = 1 heure`;
 import {
   redirectToStripeCheckout,
   getCheckoutReturnStatus,
@@ -24,20 +33,18 @@ import { EuroRain } from "@/offers/decision/euro-rain";
 export const Route = createFileRoute("/rendez-vous")({
   head: () => ({
     meta: [
-      { title: "Kevin Meyns de KISALAB · Conseil Stratégique Entrepreneurial" },
+      { title: PAGE_TITLE },
       {
         name: "description",
-        content:
-          "Des idées improbables. Des business qui fonctionnent. Kevin Meyns : stratégie, croissance, acquisition et regard extérieur sans complaisance. 1 crédit = 1 heure",
+        content: PAGE_DESCRIPTION,
       },
       {
         property: "og:title",
-        content: "Kevin Meyns de KISALAB · Conseil Stratégique Entrepreneurial",
+        content: PAGE_TITLE,
       },
       {
         property: "og:description",
-        content:
-          "Des idées improbables. Des business qui fonctionnent. Kevin Meyns : stratégie, croissance, acquisition et regard extérieur sans complaisance. 1 crédit = 1 heure",
+        content: PAGE_DESCRIPTION,
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${CONSULTANT.siteUrl}/rendez-vous` },
@@ -80,9 +87,14 @@ function Instrument() {
   const handleCheckout = async () => {
     if (checkoutLoading) return;
     const pack = PACKS.find((p) => p.id === selectedPack);
-    const priceId = pack ? STRIPE_PRICE_IDS[pack.id] : undefined;
-    if (!priceId) {
+    if (!pack) {
       toast.error("Sélectionnez un pack pour continuer.");
+      return;
+    }
+    const priceId = STRIPE_PRICE_IDS[pack.id];
+    // Paiement en ligne non configuré pour ce pack : on ouvre le calendrier.
+    if (!STRIPE_ENABLED || !priceId) {
+      window.open(BOOKING_CALENDAR_URL, "_blank", "noopener,noreferrer");
       return;
     }
     setCheckoutLoading(true);

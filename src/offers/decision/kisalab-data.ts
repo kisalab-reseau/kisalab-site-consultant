@@ -1,9 +1,11 @@
-// KISALAB — contenu éditorial, réseaux sociaux vérifiés et configuration.
-// Les liens sociaux proviennent directement de la source officielle https://kisalab.com/hub
+// KISALAB — contenu éditorial et configuration de la page Rendez-vous.
+// Les données propres au consultant viennent de src/config/consultant.ts.
+import { CONSULTANT, mailHref, whatsappHref } from "@/config/consultant";
 
-export const LINKEDIN_URL = "https://www.linkedin.com/in/kevin-meyns";
+const RDV = CONSULTANT.rendezVous;
 
-// Réseaux sociaux vérifiés depuis https://kisalab.com/hub
+export const LINKEDIN_URL = CONSULTANT.social.linkedin;
+
 export interface SocialLink {
   id: string;
   label: string;
@@ -11,26 +13,17 @@ export interface SocialLink {
 }
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/kevin-meyns" },
-  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/avec.kevin/" },
-  { id: "youtube", label: "YouTube", url: "https://www.youtube.com/@Aveckevin" },
-  {
-    id: "whatsapp",
-    label: "WhatsApp",
-    url: "https://api.whatsapp.com/send/?phone=33617696575&text=Bonjour%2C+j%27aimerais+avoir+plus+d%27informations.&type=phone_number&app_absent=0",
-  },
-  {
-    id: "facebook",
-    label: "Facebook",
-    url: "https://www.facebook.com/profile.php?id=61578017646604",
-  },
-  { id: "mail", label: "Email", url: "mailto:contact@kisalab.com" },
+  { id: "linkedin", label: "LinkedIn", url: CONSULTANT.social.linkedin },
+  { id: "instagram", label: "Instagram", url: CONSULTANT.social.instagram },
+  { id: "youtube", label: "YouTube", url: CONSULTANT.social.youtube },
+  { id: "whatsapp", label: "WhatsApp", url: whatsappHref },
+  { id: "facebook", label: "Facebook", url: CONSULTANT.social.facebook },
+  { id: "mail", label: "Email", url: CONSULTANT.email ? mailHref : "" },
   { id: "portal", label: "Portail KISALAB", url: "https://portail.kisalab.com/" },
-];
+].filter((s) => s.url);
 
 // Lien officiel de prise de rendez-vous — calendrier de réservation KISALAB
-export const BOOKING_CALENDAR_URL =
-  "https://agence.kisalab.com/widget/booking/lfzJCWUPrblNmlXRWiyz";
+export const BOOKING_CALENDAR_URL = CONSULTANT.bookingUrl;
 
 export function getBookingCalendarUrl(notes?: string) {
   if (!notes || !notes.trim()) return BOOKING_CALENDAR_URL;
@@ -226,16 +219,13 @@ export const PACKS: Pack[] = [
 
 // ── Stripe Checkout (redirection) ───────────────────────────────────────────
 // Clé publishable Stripe — sûre pour le bundle client (publishable key).
-export const STRIPE_PUBLISHABLE_KEY =
-  "pk_live_51B1ReAI4c9pXIVlIOVvHnDNPunBx0TqgDWPX4ZRe3G86b3tok4wD1sehsCEUDNJcLfeAllHHNkBf7xGHTol3H9xY00hz2SIwfR";
+export const STRIPE_PUBLISHABLE_KEY = RDV.stripe.publishableKey;
 
 // IDs de prix Stripe par pack (Stripe Checkout — mode paiement unique).
-export const STRIPE_PRICE_IDS: Record<string, string> = {
-  session: "price_1UPbt4I4c9pXIVlIoi2vvQQo",
-  pack10: "price_1UPbt4I4c9pXIVlIARS0sOfh",
-  pack20: "price_1UPbt4I4c9pXIVlI1wkWPedE",
-  pack35: "price_1UPbt4I4c9pXIVlI7bPWh0Ge",
-};
+export const STRIPE_PRICE_IDS: Record<string, string> = RDV.stripe.priceIds;
+
+/** Paiement en ligne actif uniquement si la clé Stripe est renseignée. */
+export const STRIPE_ENABLED = Boolean(RDV.stripe.publishableKey);
 
 // Persiste la sélection du pack dans le localStorage du checkout (clé scellée).
 // Appelé côté client uniquement, depuis un gestionnaire de clic.
@@ -264,25 +254,13 @@ export const PREP_MENTION =
 export const METHOD_KEY =
   "Vous ne payez pas une heure de bavardage. Vous accédez à un regard extérieur qui voit ce que vous ne voyez plus.";
 
-export const METHOD_CORE_ARGUMENT =
-  "Vous venez chercher plus de 10 ans d'expérience, des idées, de l'acquisition, de la croissance, de la stratégie, mais surtout un regard extérieur capable de voir les angles que vous ne voyez plus.";
+export const METHOD_CORE_ARGUMENT = `Vous venez chercher plus de ${RDV.experienceYears} ans d'expérience, des idées, de l'acquisition, de la croissance, de la stratégie, mais surtout un regard extérieur capable de voir les angles que vous ne voyez plus.`;
 
-export const PROOFS = [
-  { value: "2017", label: "Entrepreneur depuis" },
-  { value: "15+", label: "Entreprises créées, France & international" },
-  { value: "65+", label: "Magasins développés dans son réseau" },
-  { value: "1", label: "Exit SaaS revendu à un groupe télécom européen" },
-];
+export const PROOFS = RDV.proofs;
 
-export const INCUBATION_NOTE =
-  "Startup incubée et labellisée French Tech. Expériences professionnelles et collaborations avec SAVE, Orange, Pandora, La Casa de las Carcasas et France Bleu.";
+export const INCUBATION_NOTE = RDV.references;
 
-export const PARCOURS: string[] = [
-  "Master en stratégie d'entreprise",
-  "Conseiller en investissement financier — certifié AMF",
-  "Certifications Google & Meta",
-  "Formateur professionnel certifié pour adultes",
-];
+export const PARCOURS: string[] = RDV.parcours;
 
 export const TAGLINES: string[] = [
   "Être assez naïf pour attendre la prochaine technique marketing miracle coûte plus cher que 200 €.",
@@ -335,13 +313,7 @@ export const TECH_PLATFORMS = [
 ];
 
 // Catégorie B : Expériences & références professionnelles
-export const BRAND_EXPERIENCES = [
-  { name: "Orange", tag: "Télécom" },
-  { name: "Pandora", tag: "Retail" },
-  { name: "France Bleu", tag: "Média" },
-  { name: "SAVE", tag: "Réseau" },
-  { name: "La Casa de las Carcasas", tag: "Retail" },
-];
+export const BRAND_EXPERIENCES = RDV.brands;
 
 // ── Carrousel « On fait quoi en 1h ? » ───────────────────────────────────────
 // Exemples d'interventions concrètes réalisables pendant une séance.

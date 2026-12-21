@@ -27,8 +27,13 @@ Tout se règle dans **un seul fichier** : [`src/config/consultant.ts`](src/confi
   « Prospect » et « Bilan d'opportunité locale » envoient les demandes dans le sous-compte
   GoHighLevel du consultant. Tant que `locationId` est vide, rien n'est envoyé.
 
-La page **Rendez-vous** (Décision) garde son contenu d'origine. Ses textes, liens et
-packs se modifient dans [`src/offers/decision/kisalab-data.ts`](src/offers/decision/kisalab-data.ts).
+- Page **Rendez-vous** (section `rendezVous`) : photo (initiales si vide), disponibilité,
+  années d'expérience, présentation, 4 chiffres clés, marchés, références, marques du
+  carrousel, diplômes, et paiement Stripe (`stripe.publishableKey` + un `price_…` par pack).
+  Tant que Stripe n'est pas renseigné, « Réserver ce pack » ouvre le calendrier `bookingUrl`.
+
+Les situations, tarifs et textes de méthode communs au réseau restent dans
+[`src/offers/decision/kisalab-data.ts`](src/offers/decision/kisalab-data.ts).
 
 Les offres et expertises affichées sur l'accueil se modifient dans
 [`src/config/offers.ts`](src/config/offers.ts).

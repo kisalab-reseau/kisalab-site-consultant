@@ -12,7 +12,10 @@ import {
   BOOKING_CALENDAR_URL,
   getBookingCalendarUrl,
 } from "@/offers/decision/kisalab-data";
-import { cn, SocialIconsBar, FranceBrazilMark, type ModalKind } from "./shared";
+import { cn, SocialIconsBar, MarketsLine, type ModalKind } from "./shared";
+import { CONSULTANT, consultantFullName } from "@/config/consultant";
+
+const RDV = CONSULTANT.rendezVous;
 
 export function Modals({
   modal,
@@ -159,7 +162,8 @@ function ConcretContent() {
             </h4>
           </div>
           <p className="mt-1 text-[12.5px] text-foreground/90 leading-relaxed">
-            Un canal WhatsApp pour échanger directement avec Kevin sur les blocages du moment.
+            Un canal WhatsApp pour échanger directement avec {CONSULTANT.firstName} sur les blocages
+            du moment.
           </p>
           <p className="mt-1 text-[11px] text-faint italic leading-relaxed">
             Précision : les échanges WhatsApp permettent la fluidité quotidienne ; ils ne
@@ -172,14 +176,11 @@ function ConcretContent() {
           <div className="flex items-baseline gap-2">
             <span className="font-[var(--font-mono)] text-xs text-acid font-bold">04</span>
             <h4 className="font-[var(--font-display)] font-semibold text-ink text-sm">
-              PLUS DE 10 ANS D'EXPÉRIENCE ENTREPRENEURIALE
+              PLUS DE {RDV.experienceYears} ANS D'EXPÉRIENCE ENTREPRENEURIALE
             </h4>
           </div>
           <p className="mt-1 text-[12.5px] text-foreground/90 leading-relaxed">
-            Un accès direct à l'expérience, aux réflexions et aux méthodes développées depuis plus
-            de dix ans. Plus de 15 entreprises créées, plus de 65 magasins développés, 1 exit SaaS
-            revendu à un groupe télécom européen, et des expériences impliquant notamment Orange,
-            Pandora, France Bleu, SAVE et La Casa de las Carcasas.
+            {RDV.experienceDetail}
           </p>
         </div>
       </div>
@@ -276,11 +277,11 @@ function KevinContent({ onOpenParcours }: { onOpenParcours: () => void }) {
       <div className="text-[10px] font-[var(--font-mono)] uppercase tracking-[0.2em] text-faint">
         Qui est ce type ?
       </div>
-      <h3 className="mt-1.5 font-[var(--font-display)] text-3xl font-bold text-ink">Kevin Meyns</h3>
+      <h3 className="mt-1.5 font-[var(--font-display)] text-3xl font-bold text-ink">
+        {consultantFullName}
+      </h3>
       <p className="mt-2.5 text-[13.5px] leading-relaxed text-foreground/90 text-balance">
-        Entrepreneur depuis 2017. J'ai créé, développé, vendu et transformé des entreprises. Je ne
-        vends ni recettes miracles ni slides théoriques : je vends ma capacité à penser autrement,
-        démonter les évidences et faire avancer votre boîte.
+        {RDV.bio}
       </p>
 
       <div className="mt-4 grid grid-cols-2 gap-px bg-border border border-border">
@@ -292,15 +293,13 @@ function KevinContent({ onOpenParcours }: { onOpenParcours: () => void }) {
             <div className="mt-1 text-[10.5px] leading-tight text-muted-foreground">{p.label}</div>
           </div>
         ))}
-        <div className="col-span-2 bg-background p-3 flex items-center justify-between gap-3">
-          <div className="text-[11px] font-[var(--font-mono)] uppercase tracking-[0.14em] text-muted-foreground">
-            Expert marché <span className="text-ink">France</span> &{" "}
-            <span className="text-ink">Brésil</span>
-          </div>
-          <FranceBrazilMark className="h-4 w-16" />
-        </div>
+        <MarketsLine className="p-3 text-[11px]" markClassName="h-4 w-16" />
       </div>
-      <p className="mt-4 text-[11.5px] leading-relaxed text-muted-foreground">{INCUBATION_NOTE}</p>
+      {INCUBATION_NOTE && (
+        <p className="mt-4 text-[11.5px] leading-relaxed text-muted-foreground">
+          {INCUBATION_NOTE}
+        </p>
+      )}
 
       <div className="mt-4 border-t border-border pt-3.5">
         <div className="text-[10px] font-[var(--font-mono)] uppercase tracking-[0.18em] text-faint">
@@ -520,8 +519,8 @@ export function CheckoutSuccessOverlay({ onClose }: { onClose: () => void }) {
                 </h4>
               </div>
               <p className="mt-1 text-[12.5px] text-foreground/90 leading-relaxed">
-                Kevin vous contacte sur WhatsApp avec son numéro privé. Un canal direct pour avancer
-                encore plus vite.
+                {CONSULTANT.firstName} vous contacte sur WhatsApp avec son numéro privé. Un canal
+                direct pour avancer encore plus vite.
               </p>
               <p className="mt-1.5 text-[11px] text-faint italic leading-relaxed">
                 Les échanges WhatsApp assurent la fluidité quotidienne — pas une disponibilité 24/7

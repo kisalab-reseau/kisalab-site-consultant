@@ -3,10 +3,11 @@ import { ArrowUpRight } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { BOOKING_CALENDAR_URL } from "@/offers/decision/kisalab-data";
 import type { ModalKind } from "./shared";
+import { CONSULTANT, consultantFullName } from "@/config/consultant";
 
 const NAV_LABELS: { id: "method" | "expertise" | "concret"; label: string }[] = [
   { id: "method", label: "L'Approche" },
-  { id: "expertise", label: "Kevin" },
+  { id: "expertise", label: CONSULTANT.firstName },
   { id: "concret", label: "Le Concret" },
 ];
 
@@ -24,10 +25,10 @@ export function TopBar({ onOpenModal }: { onOpenModal: (m: ModalKind) => void })
           K
         </a>
         <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-foreground/90">
-          Kevin MEYNS
+          {CONSULTANT.firstName} {CONSULTANT.lastName.toUpperCase()}
         </span>
         <span className="text-[9.5px] font-[var(--font-mono)] text-faint hidden md:inline">
-          / KISALAB · Cabinet Stratégique & Innovation
+          / {CONSULTANT.rendezVous.title}
         </span>
       </div>
 
@@ -51,7 +52,7 @@ export function TopBar({ onOpenModal }: { onOpenModal: (m: ModalKind) => void })
           href={BOOKING_CALENDAR_URL}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Prendre rendez-vous avec Kevin Meyns"
+          aria-label={`Prendre rendez-vous avec ${consultantFullName}`}
           className="group relative inline-flex items-center gap-2 h-7 pl-2.5 pr-3 border border-border bg-background hover:border-acid transition-colors"
         >
           <span className="relative flex size-1.5 items-center justify-center">
